@@ -20,6 +20,39 @@ bun dev
 
 このプロジェクトは [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) を使用して、Vercel の新しいフォントファミリーである [Geist](https://vercel.com/font) を自動的に最適化して読み込みます。
 
+## コード整形（Prettier）
+
+このプロジェクトは Prettier を使用してコード整形します（セミコロン無し、シングルクォート、末尾カンマなど）。
+
+整形の実行:
+
+```bash
+npm run format
+```
+
+整形の差分チェックのみ:
+
+```bash
+npm run format:check
+```
+
+ESLint との競合は `eslint-config-prettier` により無効化しています。
+
+### コミット時の自動整形（husky + lint-staged）
+
+このプロジェクトではコミット前にステージされたファイルに対して自動で Prettier を実行します。
+
+- 仕組み: `husky` の `pre-commit` フックで `lint-staged` を実行
+- 対象: `**/*.{js,jsx,ts,tsx,mjs,json,css,md}`
+
+初回セットアップ（クローン直後などで `.husky/` が無い場合）:
+
+```bash
+npm run prepare
+```
+
+以降は通常どおりコミットするだけで、整形が走ります。
+
 ## 詳細情報
 
 Next.js について詳しく学ぶには、以下のリソースをご覧ください：
